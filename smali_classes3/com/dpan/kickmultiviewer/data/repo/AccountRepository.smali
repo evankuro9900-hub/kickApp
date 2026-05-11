@@ -460,7 +460,7 @@
     nop
 
     .end local v5    # "$i$a$-ifBlank-AccountRepository$addAccount$acc$1\\1\\65\\0":I
-    const-string v5, "akun_baru"
+    const-string v5, "Akun"
 
     :cond_1
     move-object v10, v5
@@ -893,7 +893,7 @@
 
     const/16 v25, 0x0
 
-    const-string v8, "akun_utama"
+    const-string v8, "Akun"
 
     const/4 v11, 0x0
 

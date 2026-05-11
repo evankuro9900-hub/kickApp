@@ -1299,7 +1299,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "https://kick.com/popout/"
+    const-string v1, "https://kick.com/"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1309,7 +1309,7 @@
 
     move-result-object v0
 
-    const-string v1, "/chat"
+    const-string v1, "/chatroom"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

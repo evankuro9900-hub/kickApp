@@ -53,7 +53,7 @@ The method:
 
 was simplified/replaced. It now:
 
-1. Builds `https://kick.com/popout/{slug}/chat`.
+1. Builds `https://kick.com/{slug}/chatroom`.
 2. Creates a full-width `Modifier` with fixed `360dp` height.
 3. Calls:
 
@@ -67,7 +67,24 @@ Lcom/dpan/kickmultiviewer/ui/components/LiveWebSurfaceKt;->LoginWebSurface(
 )V
 ```
 
-The first argument is currently the `slug`, reused as Gecko `accountId` for chat session isolation. If future source is available, prefer passing the actual selected `accountId` into `ChatPanel`.
+The first argument is currently the `slug`, reused as Gecko `accountId` for chat session isolation. If future source is available, prefer passing the actual selected `accountId` into `ChatPanel` so the chatroom embed shares cookies with the active Kick login.
+
+### Default account names
+
+The previous "akun_*" defaults made the account chips read as `akun_utama`, `akun_1`, etc. They have been retitled to read naturally before the user manually renames or before an auto-rename hook (not yet implemented) replaces them with the Kick username:
+
+- `smali_classes3/com/dpan/kickmultiviewer/data/repo/AccountRepository.smali`
+  - `ensureSeed(...)` seeded `name` is `"Akun"` (was `"akun_utama"`).
+  - `addAccount(...)` blank-input fallback is `"Akun"` (was `"akun_baru"`).
+- `smali_classes4/com/dpan/kickmultiviewer/ui/components/AddAccountDialogKt$AddAccountDialog$1$1$2$3$1.smali`
+  - Submit handler's blank-input fallback is `"Akun"`.
+- `smali_classes6/com/dpan/kickmultiviewer/ui/screens/ViewerScreenKt.smali`
+  - "Tab baru" auto-naming builder uses `"Akun "` prefix (was `"akun_"`), so new tabs read `Akun 1`, `Akun 2`, ...
+
+### Not yet implemented
+
+- Auto-rename each account's display name to its logged-in Kick username. The cleanest hook is a `GeckoSession$NavigationDelegate.onLocationChange(...)` listener that pattern-matches `https://kick.com/{username}` after login (or a JS-injection bridge that reads `/api/v1/user`), then calls `MainViewModel.renameAccount(accountId, username)`. There is currently no `NavigationDelegate` anywhere in the smali, so this requires adding a new inner-class smali file plus wiring it into `LiveWebSurfaceKt.LoginWebSurface(...)`.
+- "Follow channel" button on each stream cell. The least invasive option is to add a `Button` Composable inside `StreamGridKt` that does `GeckoSession.loadUri(...)` against the active account's session pointing at `https://kick.com/{slug}` (where the official follow button lives). A more ambitious option performs `POST /api/v2/channels/{slug}/follow` via JS injection so cookies from the logged-in session are reused, but that needs evaluator/extension support to be wired.
 
 ## Known caveats
 
