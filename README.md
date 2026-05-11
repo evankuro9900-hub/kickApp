@@ -1,6 +1,8 @@
 # Kick Multi Viewer — Decompiled APK Source/Patch Tree
 
-This repository is an `apktool` decompile of the provided `app-debug.apk` (`com.dpan.kickmultiviewer.debug`, version `0.1.0`). It is **not** the original Gradle/Kotlin project; most app logic is in smali bytecode.
+This repository is based on an `apktool` decompile of the provided `app-debug.apk` (`com.dpan.kickmultiviewer.debug`, version `0.1.0`). It is **not** the original Gradle/Kotlin project; most app logic is in smali bytecode.
+
+If this GitHub repo only contains the curated patch/source files, download the full apktool tree from the release asset named `kick-multi-viewer-decompiled-patched-source.tar.gz`.
 
 ## Current patch status
 
@@ -42,4 +44,4 @@ For quick local debug signing, create/use a debug keystore. Do not commit keysto
 
 ## GitHub size note
 
-This tree contains GeckoView native binaries. `lib/arm64-v8a/libxul.so` is over 100MB, so GitHub requires Git LFS for native binaries (`*.so`) and `assets/omni.ja`. `.gitattributes` is configured for this.
+The full apktool tree contains GeckoView native binaries. `lib/arm64-v8a/libxul.so` is over 100MB, so pushing the complete tree as normal Git history requires Git LFS for native binaries (`*.so`) and `assets/omni.ja`. `.gitattributes` is configured for that workflow, but a release asset is the simplest way to share the complete decompiled package.
