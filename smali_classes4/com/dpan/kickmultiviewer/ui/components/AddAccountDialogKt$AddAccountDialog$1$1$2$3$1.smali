@@ -167,7 +167,7 @@
     nop
 
     .end local v0    # "$i$a$-ifBlank-AddAccountDialogKt$AddAccountDialog$1$1$2$3$1$1$1\\1\\94\\0":I
-    const-string v0, "akun_baru"
+    const-string v0, "Akun"
 
     :cond_0
     invoke-interface {p0, v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
