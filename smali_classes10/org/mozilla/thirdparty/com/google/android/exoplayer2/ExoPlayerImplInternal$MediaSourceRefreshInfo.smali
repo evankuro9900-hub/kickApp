@@ -1,0 +1,40 @@
+.class final Lorg/mozilla/thirdparty/com/google/android/exoplayer2/ExoPlayerImplInternal$MediaSourceRefreshInfo;
+.super Ljava/lang/Object;
+.source "ExoPlayerImplInternal.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/mozilla/thirdparty/com/google/android/exoplayer2/ExoPlayerImplInternal;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "MediaSourceRefreshInfo"
+.end annotation
+
+
+# instance fields
+.field public final source:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/source/MediaSource;
+
+.field public final timeline:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/Timeline;
+
+
+# direct methods
+.method public constructor <init>(Lorg/mozilla/thirdparty/com/google/android/exoplayer2/source/MediaSource;Lorg/mozilla/thirdparty/com/google/android/exoplayer2/Timeline;)V
+    .locals 0
+    .param p1, "source"    # Lorg/mozilla/thirdparty/com/google/android/exoplayer2/source/MediaSource;
+    .param p2, "timeline"    # Lorg/mozilla/thirdparty/com/google/android/exoplayer2/Timeline;
+
+    .line 2005
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2006
+    iput-object p1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/ExoPlayerImplInternal$MediaSourceRefreshInfo;->source:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/source/MediaSource;
+
+    .line 2007
+    iput-object p2, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/ExoPlayerImplInternal$MediaSourceRefreshInfo;->timeline:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/Timeline;
+
+    .line 2008
+    return-void
+.end method

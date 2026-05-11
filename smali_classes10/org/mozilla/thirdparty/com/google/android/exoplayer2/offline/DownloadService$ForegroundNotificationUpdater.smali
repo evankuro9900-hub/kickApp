@@ -1,0 +1,204 @@
+.class final Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;
+.super Ljava/lang/Object;
+.source "DownloadService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x12
+    name = "ForegroundNotificationUpdater"
+.end annotation
+
+
+# instance fields
+.field private final handler:Landroid/os/Handler;
+
+.field private notificationDisplayed:Z
+
+.field private final notificationId:I
+
+.field private periodicUpdatesStarted:Z
+
+.field final synthetic this$0:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;
+
+.field private final updateInterval:J
+
+
+# direct methods
+.method public static synthetic $r8$lambda$-74FI4Id4kOwaHgxCQCPTg5qTg4(Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;)V
+    .locals 0
+
+    invoke-direct {p0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->update()V
+
+    return-void
+.end method
+
+.method public constructor <init>(Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;IJ)V
+    .locals 1
+    .param p2, "notificationId"    # I
+    .param p3, "updateInterval"    # J
+
+    .line 865
+    iput-object p1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->this$0:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 866
+    iput p2, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->notificationId:I
+
+    .line 867
+    iput-wide p3, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->updateInterval:J
+
+    .line 868
+    new-instance p1, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    iput-object p1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->handler:Landroid/os/Handler;
+
+    .line 869
+    return-void
+.end method
+
+.method private update()V
+    .locals 5
+
+    .line 894
+    iget-object v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->this$0:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;
+
+    invoke-static {v0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;->access$200(Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;)Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadManager;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/util/Assertions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadManager;
+
+    invoke-virtual {v0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadManager;->getCurrentDownloads()Ljava/util/List;
+
+    move-result-object v0
+
+    .line 895
+    .local v0, "downloads":Ljava/util/List;, "Ljava/util/List<Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/Download;>;"
+    iget-object v1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->this$0:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;
+
+    iget v2, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->notificationId:I
+
+    iget-object v3, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->this$0:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;
+
+    invoke-virtual {v3, v0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;->getForegroundNotification(Ljava/util/List;)Landroid/app/Notification;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService;->startForeground(ILandroid/app/Notification;)V
+
+    .line 896
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->notificationDisplayed:Z
+
+    .line 897
+    iget-boolean v1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->periodicUpdatesStarted:Z
+
+    if-eqz v1, :cond_0
+
+    .line 898
+    iget-object v1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->handler:Landroid/os/Handler;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+
+    .line 899
+    iget-object v1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->handler:Landroid/os/Handler;
+
+    new-instance v2, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater$$ExternalSyntheticLambda0;
+
+    invoke-direct {v2, p0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater$$ExternalSyntheticLambda0;-><init>(Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;)V
+
+    iget-wide v3, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->updateInterval:J
+
+    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 901
+    :cond_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public invalidate()V
+    .locals 1
+
+    .line 888
+    iget-boolean v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->notificationDisplayed:Z
+
+    if-eqz v0, :cond_0
+
+    .line 889
+    invoke-direct {p0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->update()V
+
+    .line 891
+    :cond_0
+    return-void
+.end method
+
+.method public showNotificationIfNotAlready()V
+    .locals 1
+
+    .line 882
+    iget-boolean v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->notificationDisplayed:Z
+
+    if-nez v0, :cond_0
+
+    .line 883
+    invoke-direct {p0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->update()V
+
+    .line 885
+    :cond_0
+    return-void
+.end method
+
+.method public startPeriodicUpdates()V
+    .locals 1
+
+    .line 872
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->periodicUpdatesStarted:Z
+
+    .line 873
+    invoke-direct {p0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->update()V
+
+    .line 874
+    return-void
+.end method
+
+.method public stopPeriodicUpdates()V
+    .locals 2
+
+    .line 877
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->periodicUpdatesStarted:Z
+
+    .line 878
+    iget-object v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/offline/DownloadService$ForegroundNotificationUpdater;->handler:Landroid/os/Handler;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+
+    .line 879
+    return-void
+.end method

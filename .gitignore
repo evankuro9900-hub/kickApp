@@ -1,0 +1,13 @@
+
+# Decompiled/source tree
+# Build outputs
+dist/
+build/
+*.apk
+*.idsig
+
+# Local/editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp

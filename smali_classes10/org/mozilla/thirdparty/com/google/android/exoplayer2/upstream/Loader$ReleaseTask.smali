@@ -1,0 +1,51 @@
+.class final Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseTask;
+.super Ljava/lang/Object;
+.source "Loader.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "ReleaseTask"
+.end annotation
+
+
+# instance fields
+.field private final callback:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseCallback;
+
+
+# direct methods
+.method public constructor <init>(Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseCallback;)V
+    .locals 0
+    .param p1, "callback"    # Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseCallback;
+
+    .line 510
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 511
+    iput-object p1, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseTask;->callback:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseCallback;
+
+    .line 512
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 1
+
+    .line 516
+    iget-object v0, p0, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseTask;->callback:Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseCallback;
+
+    invoke-interface {v0}, Lorg/mozilla/thirdparty/com/google/android/exoplayer2/upstream/Loader$ReleaseCallback;->onLoaderReleased()V
+
+    .line 517
+    return-void
+.end method

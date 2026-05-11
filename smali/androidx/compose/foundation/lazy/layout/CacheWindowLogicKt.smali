@@ -1,0 +1,116 @@
+.class public final Landroidx/compose/foundation/lazy/layout/CacheWindowLogicKt;
+.super Ljava/lang/Object;
+.source "CacheWindowLogic.kt"
+
+
+# annotations
+.annotation system Ldalvik/annotation/SourceDebugExtension;
+    value = "SMAP\nCacheWindowLogic.kt\nKotlin\n*S Kotlin\n*F\n+ 1 CacheWindowLogic.kt\nandroidx/compose/foundation/lazy/layout/CacheWindowLogicKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,470:1\n1#2:471\n*E\n"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u001c\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0008\n\u0002\u0018\u0002\n\u0002\u0008\u0007\u001aE\u0010\u0000\u001a\u00020\u0001*\u00020\u000226\u0010\u0003\u001a2\u0012\u0013\u0012\u00110\u0005\u00a2\u0006\u000c\u0008\u0006\u0012\u0008\u0008\u0007\u0012\u0004\u0008\u0008(\u0008\u0012\u0013\u0012\u00110\u0005\u00a2\u0006\u000c\u0008\u0006\u0012\u0008\u0008\u0007\u0012\u0004\u0008\u0008(\t\u0012\u0004\u0012\u00020\u00010\u0004H\u0080\u0008\"\u000e\u0010\n\u001a\u00020\u0005X\u0082T\u00a2\u0006\u0002\n\u0000\"\u000e\u0010\u000b\u001a\u00020\u0005X\u0080T\u00a2\u0006\u0002\n\u0000\"\u000e\u0010\u000c\u001a\u00020\u0005X\u0082T\u00a2\u0006\u0002\n\u0000\u00a8\u0006\r"
+    }
+    d2 = {
+        "forEachVisibleItem",
+        "",
+        "Landroidx/compose/foundation/lazy/layout/CacheWindowScope;",
+        "action",
+        "Lkotlin/Function2;",
+        "",
+        "Lkotlin/ParameterName;",
+        "name",
+        "itemIndex",
+        "mainAxisSize",
+        "InvalidItemSize",
+        "InvalidIndex",
+        "UnsetItemCount",
+        "foundation_release"
+    }
+    k = 0x2
+    mv = {
+        0x2,
+        0x0,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# static fields
+.field public static final InvalidIndex:I = -0x1
+
+.field private static final InvalidItemSize:I = -0x1
+
+.field private static final UnsetItemCount:I = -0x1
+
+
+# direct methods
+.method public static final forEachVisibleItem(Landroidx/compose/foundation/lazy/layout/CacheWindowScope;Lkotlin/jvm/functions/Function2;)V
+    .locals 7
+    .param p0, "$this$forEachVisibleItem"    # Landroidx/compose/foundation/lazy/layout/CacheWindowScope;
+    .param p1, "action"    # Lkotlin/jvm/functions/Function2;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/compose/foundation/lazy/layout/CacheWindowScope;",
+            "Lkotlin/jvm/functions/Function2<",
+            "-",
+            "Ljava/lang/Integer;",
+            "-",
+            "Ljava/lang/Integer;",
+            "Lkotlin/Unit;",
+            ">;)V"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    .line 464
+    .local v0, "$i$f$forEachVisibleItem":I
+    invoke-interface {p0}, Landroidx/compose/foundation/lazy/layout/CacheWindowScope;->getVisibleLineCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v1, :cond_0
+
+    move v3, v2
+
+    .line 471
+    .local v3, "it":I
+    const/4 v4, 0x0
+
+    .line 464
+    .local v4, "$i$a$-repeat-CacheWindowLogicKt$forEachVisibleItem$1":I
+    invoke-interface {p0, v3}, Landroidx/compose/foundation/lazy/layout/CacheWindowScope;->getVisibleItemLine(I)I
+
+    move-result v5
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-interface {p0, v3}, Landroidx/compose/foundation/lazy/layout/CacheWindowScope;->getVisibleItemSize(I)I
+
+    move-result v6
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-interface {p1, v5, v6}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .end local v3    # "it":I
+    .end local v4    # "$i$a$-repeat-CacheWindowLogicKt$forEachVisibleItem$1":I
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    .line 465
+    :cond_0
+    return-void
+.end method
